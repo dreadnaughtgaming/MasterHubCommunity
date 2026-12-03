@@ -1,6 +1,6 @@
 # MasterHUB Community
 
-Version **0.4.0-test.2** (Beta), for Cooler Master MasterHUB **1.0.0.113** on Windows.
+Version **0.4.0-test.3** (Beta), for Cooler Master MasterHUB **1.0.0.113** on Windows.
 
 Community repairs, custom add-ons and a partial Stream Deck plugin host. This project contains community source and a patch builder, not Cooler Master's application archive, drivers or third-party plugins. It is not affiliated with Cooler Master or Elgato.
 
@@ -46,3 +46,10 @@ See [UPDATING.md](UPDATING.md) for publishing and [TEST-RESULTS.md](TEST-RESULTS
 ## License
 
 Community source is MIT. Bundled Tiebe/elgato-decrypter retains its MIT notice in src/streamdeck/decrypter/LICENSE. Vendor software and imported plugins retain their own terms. Do not redistribute the vendor app.asar without permission.
+
+
+## Persistent slider audio (Beta)
+
+Open Community → Slider audio. Assign Windows volume-control to a slider, then choose its application once again. New choices save executable names in the profile and reconnect across process-ID changes. Apps without an active audio session remain assigned; start playback to make them appear. Executables sharing a name are controlled together.
+
+The panel distinguishes current Windows volume, last live hardware position and unverified driver reads. Live reports synchronize all five assigned audio sliders. Startup readings are not automatically applied because the vendor driver wrapper hides failures. If no live report arrives after boot, move any slider slightly. Existing PID-only assignments cannot be safely migrated after reboot and need reselecting.
