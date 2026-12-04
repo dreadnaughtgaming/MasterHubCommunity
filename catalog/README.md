@@ -35,6 +35,11 @@ Classic Counter needs no separate runtime: press to count, hold to reset. For th
 
 For Lights Out, create separate Play Piece instances and drag them onto adjacent buttons to build a grid; add a Reset action if wanted. Supplied Stream Deck profiles are included unchanged but are not automatically imported. Reset and full gameplay are not yet verified. For Hello World, Cat Keys and Product Viewer, open the assigned instance's settings panel where available. Cat Keys needs an internet connection; its external image service was not tested live.
 
-Only catalog data changed: no new client release and no change to Main. CPU Monitor, Memory Game and encoder layouts are not included as installable packages.
+Only catalog data changed: no new client release and no change to Main. At that catalog revision, CPU Monitor, Memory Game and encoder layouts were not included as installable packages.
 
 `provenance.json` records upstream revisions and file hashes. Modern samples are repackaged from the original verified ZIP archives (not working folders that may contain test logs), plus the upstream license. Classic Counter is bundled from its verified source folder and license.
+
+## Beta 0.4.0-test.7 additions
+
+- **Elgato CPU Monitor 1.2**: original official release archive plus upstream MIT license. Includes the Windows executable; no separate Node runtime needed. Package/manifests/checksums validated; executable behavior and MasterHUB rendering are **untested**. This is release 1.2, not the newer source manifest 1.4.2 discussed in the compatibility report.
+- **OBS Scene Tools — Community 1.0.0**: native next/previous/current scene actions through MasterHUB's existing OBS websocket connection. Connect OBS first. Current scene is shown as a notification, not live button text. No Streamlabs support. Automated action/disposal/error tests pass; live OBS and hardware testing remain pending (**partial**).

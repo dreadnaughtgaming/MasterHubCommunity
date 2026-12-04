@@ -35,3 +35,9 @@ node scripts/compatibility/counter.cjs
 Downloads are pinned to upstream commits and every downloaded file is checked against its recorded Git blob SHA before extraction. `plugin-audit/` holds temporary downloads, plugin logs and results. Do not commit that directory. The scripts execute third-party plugin code and are intended as an explicit developer test, not part of normal application startup or the default offline test suite.
 
 Sources: elgatosf/streamdeck-plugin-samples commit `8cc82bad8716c000bacc131285ffcf6805dafff9`; elgatosf/streamdeck-counter commit `0f6cc540bf72f21e2133a30f2d2a9175f4832e92`. Both include MIT licenses. `scripts/compatibility/downloads.json` records exact package file hashes. The recorded JSON results describe the four Node sample paths; the Counter test prints its own assertion result.
+
+## Beta 0.4.0-test.7 catalog additions
+
+CPU Monitor's official **1.2 release** is now packaged with its original Windows executable and upstream MIT license. Structural/package checks pass; it remains **untested** for Windows execution and MasterHUB rendering. The source 1.4.2 assessment above does not certify release 1.2.
+
+Community OBS Scene Tools 1.0.0 is a native add-on, not an Elgato plugin. Automated API tests cover sorted/wrapped scene changes, current-scene notifications, errors and disposal during pending work. Live OBS/device behavior remains unverified.

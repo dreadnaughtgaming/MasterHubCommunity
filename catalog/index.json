@@ -114,6 +114,32 @@
       "package": "packages/com.elgato.cat-keys-0.1.0.0.json",
       "sha256": "6078d1d5bac0be9baf539b04da6b0bdd37fb3ae60d7ca1d2b69cdb098237c2ae",
       "bytes": 397010
+    },
+    {
+      "id": "com.elgato.cpu",
+      "kind": "streamdeck",
+      "version": "1.2",
+      "name": "CPU Monitor \u2014 Elgato",
+      "description": "Display CPU usage on a button. Uses the original Windows executable; no Node.js runtime required.",
+      "notes": "Original upstream release 1.2 (not the newer source version). Package/manifests verified. Windows plugin execution and physical button display are unverified.",
+      "source": "https://github.com/elgatosf/streamdeck-cpu/releases/tag/1.2",
+      "compatibility": "untested",
+      "package": "packages/com.elgato.cpu-1.2.json",
+      "bytes": 1497934,
+      "sha256": "1e711eaad0921b46732f2108ac66a43ab765502c75caf0a32ef37c840a20b300"
+    },
+    {
+      "id": "obs-scene-tools",
+      "kind": "native",
+      "version": "1.0.0",
+      "name": "OBS Scene Tools \u2014 Community",
+      "description": "Next scene, previous scene and show the current scene using MasterHUB\u2019s OBS connection.",
+      "notes": "Requires OBS Studio connected in MasterHUB (not Streamlabs). Actions wrap around scenes in scene-index order. Uses normal action buttons; no live button-image updates. Automated API tests; hardware and live OBS verification pending.",
+      "source": "https://github.com/dreadnaughtgaming/MasterHubCommunity/tree/test/src/examples/obs-scene-tools",
+      "compatibility": "partial",
+      "package": "packages/obs-scene-tools-1.0.0.json",
+      "bytes": 3071,
+      "sha256": "607e660a279edfc1b6d481a124b492310bc7c98e10c687f710c0e30cf266cc7a"
     }
   ]
 }

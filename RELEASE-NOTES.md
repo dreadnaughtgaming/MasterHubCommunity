@@ -1,3 +1,13 @@
+# 0.4.0-test.7 — closable Community windows and more add-ons
+
+- Add an accessible top-right × to every shared Community window, visible while scrolling. Closing runs panel cleanup; the video window stops playback before closing.
+- Allow action windows to reopen normally after closing.
+- Add official Elgato CPU Monitor 1.2 to Browse: original MIT-licensed release, Windows executable included, no Node runtime required. Windows execution and device rendering remain untested.
+- Add Community OBS Scene Tools: next scene, previous scene and show current scene, using the existing OBS connection. Requires OBS, not Streamlabs; does not provide live button text or images. Automated API tests pass; live OBS/device testing remains pending.
+- Record the user's confirmation that the 0.3.6 fixes work; those reported issues are completed.
+
+Beta only. Main stays at 0.3.6. Update on the Beta channel, fully exit and reopen MasterHUB, then open Add-ons → Browse. New plugin installations remain disabled until enabled.
+
 # 0.4.0-test.6 — one MasterHUB tray icon
 
 - Merge Community update controls into the original MasterHUB tray menu.

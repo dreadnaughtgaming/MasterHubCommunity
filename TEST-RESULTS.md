@@ -25,3 +25,11 @@ Actual Windows device rendering, drag-and-drop and third-party property inspecto
 117/117 automated tests passed with vendor WebSocket support available. Added worker reuse, fragmented replies, errors/timeouts, restart backoff, rapid slider coalescing, unmatched-session retries and same-PID session replacement coverage.
 
 On the connected Windows laptop, the real C# Core Audio implementation enumerated sessions across active playback devices. The actual Node client and persistent PowerShell worker changed both Chrome endpoint sessions through three settings, verified every readback, and retained the same worker PID throughout. Original volume was restored in finally. This verifies the worker and Windows volume changes; physical slider interaction and cursor behavior after the app update still require user confirmation.
+
+## Beta 0.4.0-test.7 — 4 December 2026
+
+The user confirms the 0.3.6 fixes work. The reported audio-slider and duplicate-tray issues are marked completed based on that confirmation; this is not exhaustive hardware certification.
+
+128/128 Node tests passed with the vendor WebSocket module available. New tests cover accessible sticky close buttons, existing removal cleanup, async video-style cleanup, avoiding drag on close, OBS scene actions, disposal during pending requests, and connection errors. Catalog tests validate all packages and disabled-by-default installation.
+
+CPU Monitor 1.2 is the unmodified official archive plus upstream MIT license. Package structure and hashes pass; Windows execution and device rendering are untested. Community OBS Scene Tools passes automated API tests; live OBS and hardware behavior are untested. Visual appearance of the new close button still needs user confirmation. Main remains 0.3.6.

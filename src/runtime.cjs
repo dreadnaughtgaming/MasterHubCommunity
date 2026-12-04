@@ -136,7 +136,7 @@ function buildPanel(){
 }
 function renderPanel(){
   state.panel?.remove();
-  const panel=floatingPanel('addons','Add-ons');state.panel=panel;
+  const panel=floatingPanel('addons','Add-ons');state.panel=panel;const removePanel=panel.remove.bind(panel);panel.remove=()=>{if(state.panel===panel)state.panel=null;removePanel();};
   const add=(tag,text,parent=panel)=>{const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el;};
   const btn=(label,fn,parent=panel)=>{const el=add('button',label,parent);el.style.cssText='margin:5px;padding:8px 12px;background:#245983;border:0;border-radius:5px;color:white;cursor:pointer';el.onclick=fn;return el;};
   add('h2','Your add-ons');

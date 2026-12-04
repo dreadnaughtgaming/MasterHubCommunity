@@ -36,8 +36,9 @@ function attach(state){
   video.onerror=async()=>{await halt();status.textContent='This file could not be played. Try an H.264 MP4 or VP8/VP9 WebM file supported by the installed Electron build.';};
   stop.onclick=async()=>{await halt();video.currentTime=0;status.textContent='Stopped. Original button image restored.';};
   const cleanup=async()=>{if(closed)return;closed=true;await halt();video.removeAttribute('src');video.load();if(objectURL)URL.revokeObjectURL(objectURL);window.removeEventListener('beforeunload',cleanup);const old=panel;panel=null;old.remove();};
-  close.onclick=cleanup;window.addEventListener('beforeunload',cleanup);refreshKeys();
+  panel.onClose=cleanup;close.onclick=cleanup;window.addEventListener('beforeunload',cleanup);refreshKeys();
  }
  setTimeout(()=>require('../community-ui.cjs').register('Video · Beta',open),1300);
 }
 module.exports={attach};
+

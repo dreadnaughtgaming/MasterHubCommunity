@@ -247,6 +247,13 @@
           "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
         }
       ]
+    },
+    "packages/com.elgato.cpu-1.2.json": {
+      "repository": "elgatosf/streamdeck-cpu",
+      "release": "1.2",
+      "assetURL": "https://github.com/elgatosf/streamdeck-cpu/releases/download/1.2/com.elgato.cpu.streamDeckPlugin",
+      "assetSHA256": "582c03fa2c5118e4a083c5b32d411cede07383668d8f4be4c9f131a13a417276",
+      "license": "MIT; included LICENSE; original package files unchanged"
     }
   }
 }

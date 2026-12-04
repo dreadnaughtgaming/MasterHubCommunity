@@ -1,6 +1,6 @@
 # MasterHUB Community
 
-Version **0.4.0-test.6** (Beta), for Cooler Master MasterHUB **1.0.0.113** on Windows.
+Version **0.4.0-test.7** (Beta), for Cooler Master MasterHUB **1.0.0.113** on Windows.
 
 Community repairs, custom add-ons and a partial Stream Deck plugin host. This project contains community source and a patch builder, not Cooler Master's application archive, drivers. The catalog includes separately licensed open-source plugins. It is not affiliated with Cooler Master or Elgato.
 
@@ -58,7 +58,7 @@ The panel distinguishes current Windows volume, last live hardware position and 
 
 Open **Community → Add-ons**. Installed shows native and Stream Deck plugins, versions and status. Browse downloads packages from this repository’s `test/catalog` folder. Install a package, enable it in Installed, then use Actions to create and drag an action onto a button. Disable before uninstalling; settings and button instances are kept for reinstall. Native settings have an advanced JSON editor.
 
-The first catalog includes our native example, Stream Deck counter and Elgato Analog Clock. Analog Clock is an unverified hardware compatibility candidate, not a promise of full Stream Deck compatibility. Plugin updates are manual in this first version. See [catalog documentation](catalog/README.md).
+The catalog includes Community examples and several Elgato samples, including CPU Monitor 1.2 and Community OBS Scene Tools. Community windows have a top-right × close button that remains visible while scrolling. Analog Clock is an unverified hardware compatibility candidate, not a promise of full Stream Deck compatibility. Plugin updates are manual in this first version. See [catalog documentation](catalog/README.md).
 
 ## Windows slider audio controller
 
