@@ -21,7 +21,7 @@ async function importPlugin({source,pluginsDir,host,decrypt}){
    // Validate plaintext before replacing the manifest in the copy.
    readManifest(stage);fs.copyFileSync(output,manifest);
   }
-  const m=readManifest(copied);
+  const m=readManifest(copied,path.basename(realSource).replace(/\.sdPlugin$/i,''));
   if(!/^[a-z0-9][a-z0-9.-]+$/.test(m.UUID))throw Error('Invalid plugin UUID');
   destination=path.join(pluginsDir,m.UUID+'.sdPlugin');
   if(fs.existsSync(destination)||host.plugins.has(m.UUID))throw Error('Plugin already imported. Disable it before replacing files manually.');
@@ -31,3 +31,4 @@ async function importPlugin({source,pluginsDir,host,decrypt}){
  finally{fs.rmSync(stage,{recursive:true,force:true});}
 }
 module.exports={importPlugin};
+

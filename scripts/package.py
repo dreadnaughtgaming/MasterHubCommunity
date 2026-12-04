@@ -3,7 +3,7 @@ import base64,json,pathlib,zipfile
 root=pathlib.Path(__file__).resolve().parents[1]
 v=json.loads((root/'package.json').read_text())['version']
 out=root/'dist';out.mkdir(exist_ok=True)
-allowed=['bootstrap','src','scripts','tests','examples','.github','release','signed-release']
+allowed=['bootstrap','src','scripts','tests','examples','catalog','.github','release','signed-release']
 files=[]
 for name in allowed:
     files.extend(p for p in (root/name).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ('.pyc','.asar'))
@@ -14,3 +14,4 @@ with zipfile.ZipFile(out/f'MasterHUB-Community-{v}-source-installer.zip','w',zip
         if p.name.endswith('.webm.b64'):z.writestr(name[:-4],base64.b64decode(p.read_text().strip(),validate=True))
         else:z.write(p,name)
 print('Source installer ready; no vendor archive or signing key included.')
+

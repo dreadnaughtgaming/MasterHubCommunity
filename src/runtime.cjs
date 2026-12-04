@@ -62,12 +62,14 @@ function install({store,app,ipc,base,getTwitch,getDiscord,ensureTwitch}){
     try{await store.dispatch('syncConfig');log('Profile saved.');return true;}catch{log('Profile save failed. Check folder permissions or free disk space; previous file is preserved.');return false;}
   }
   const example=path.join(__dirname,'examples','example');
-  if(!fs.existsSync(path.join(addonRoot,'example'))&&fs.existsSync(example)){const dest=path.join(addonRoot,'example');fs.mkdirSync(dest,{recursive:true});for(const name of ['manifest.json','index.cjs'])fs.writeFileSync(path.join(dest,name),fs.readFileSync(path.join(example,name)));}
+  if(!fs.existsSync(path.join(addonRoot,'example'))&&fs.existsSync(example)&&!(readJson(path.join(root,'addons.json'),{}).removed||[]).includes('example')){const dest=path.join(addonRoot,'example');fs.mkdirSync(dest,{recursive:true});for(const name of ['manifest.json','index.cjs'])fs.writeFileSync(path.join(dest,name),fs.readFileSync(path.join(example,name)));}
+  state.reloadAddons=loadAddons;state.openNativeAddons=renderPanel;
   loadAddons();
   require('./streamdeck/renderer.cjs').attach(state);
   require('./video/renderer.cjs').attach(state);
   setTimeout(async()=>{
     buildPanel();
+    state.disposeUpdateNotifications=require("./update-notifications.cjs").installRenderer(state);
     requestAnimationFrame(()=>ipc.send('mhc-renderer-ready'));
     const sns=store.state.sns;
     const account=sns.twitchAccounts.find(x=>x.username===sns.selectedTwitchUsername)||sns.twitchAccounts[0];
@@ -89,7 +91,7 @@ function loadAddons(){
     if(!/^[a-z0-9][a-z0-9_-]*$/.test(name))continue;
     const folder=path.join(state.addonRoot,name),manifest=readJson(path.join(folder,'manifest.json'),null);
     if(!manifest||manifest.id!==name||manifest.apiVersion!==1)continue;
-    const row={id:name,name:String(manifest.name||name),enabled:!config.disabled.includes(name)};state.addons.push(row);
+    const row={id:name,name:String(manifest.name||name),version:String(manifest.version||'Unknown'),enabled:!config.disabled.includes(name)};state.addons.push(row);
     if(!row.enabled)continue;
     try{
       const entry=path.join(folder,'index.cjs');delete require.cache[require.resolve(entry)];
@@ -129,7 +131,7 @@ async function runURL(url,context={}){
 }
 function buildPanel(){
   const ui=require('./community-ui.cjs');
-  ui.register('Add-ons',()=>{if(state.panel){state.panel.remove();state.panel=null;}else renderPanel();});
+  ui.register('Add-ons',()=>require('./catalog/renderer.cjs').open(state));
   ui.register('Updates',()=>ui.openUpdates(state.ipc));
 }
 function renderPanel(){

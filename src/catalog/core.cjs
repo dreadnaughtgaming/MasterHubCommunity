@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const BASE='https://raw.githubusercontent.com/dreadnaughtgaming/MasterHubCommunity/test/catalog/';
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const idOK=(id,kind)=>typeof id==='string'&&(kind==='native'?/^[a-z0-9][a-z0-9_-]{0,100}$/:/^[a-z0-9][a-z0-9.-]{1,150}$/).test(id);
+function safePath(p){return typeof p==='string'&&p.length<240&&p.split('/').every(s=>s&&s!=='.'&&s!=='..'&&!/[\\:\x00-\x1f<>"|?*]/.test(s)&&!/[. ]$/.test(s)&&! /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(s));}
+function validateIndex(value){if(value?.schema!==1||!Array.isArray(value.entries)||value.entries.length>500)throw Error('Unsupported add-on catalog');const seen=new Set();for(const e of value.entries){
+ if(!['native','streamdeck'].includes(e.kind)||!idOK(e.id,e.kind)||seen.has(e.kind+':'+e.id)||typeof e.name!=='string'||e.name.length>150||typeof e.description!=='string'||e.description.length>2000||typeof e.version!=='string'||e.version.length>40||!['tested','partial','untested'].includes(e.compatibility))throw Error('Invalid catalog entry');seen.add(e.kind+':'+e.id);
+ if(e.package&&(!/^packages\/[a-zA-Z0-9._-]+\.json$/.test(e.package)||! /^[a-f0-9]{64}$/.test(e.sha256)||!Number.isInteger(e.bytes)||e.bytes<=0||e.bytes>12*1024*1024))throw Error('Invalid package metadata');
+ if(e.source){const u=new URL(e.source);if(u.protocol!=='https:'||u.username||u.password)throw Error('Invalid source URL');}
+ }return value;}
+function decode(entry,bytes){if(bytes.length!==entry.bytes||hash(bytes)!==entry.sha256)throw Error('Add-on download checksum failed');const p=JSON.parse(bytes);if(p.schema!==1||p.id!==entry.id||p.kind!==entry.kind||p.version!==entry.version||!p.files||typeof p.files!=='object'||Array.isArray(p.files))throw Error('Package identity mismatch');const files=Object.create(null),seen=new Set();let total=0;const names=Object.keys(p.files);if(!names.length||names.length>1000)throw Error('Invalid package file count');
+ for(const name of names){if(!safePath(name)||seen.has(name.toLowerCase()))throw Error('Unsafe or duplicate package path');seen.add(name.toLowerCase());const encoded=p.files[name];if(typeof encoded!=='string'||! /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded))throw Error('Invalid file encoding');const b=Buffer.from(encoded,'base64');total+=b.length;if(total>8*1024*1024)throw Error('Package is too large');files[name]=b;}
+ if(!files['manifest.json'])throw Error('Missing manifest');const m=JSON.parse(files['manifest.json']);
+ if(entry.kind==='native'){if(m.id!==entry.id||m.apiVersion!==1||m.version!==entry.version||!files['index.cjs'])throw Error('Unsupported native add-on');}
+ else{if((m.UUID&&m.UUID!==entry.id)||m.Version!==entry.version||!Array.isArray(m.Actions)||!m.Actions.length||!m.Actions.every(a=>typeof a.UUID==='string'&&typeof a.Name==='string')||m.OS&&!m.OS.some(o=>o.Platform==='windows'))throw Error('Unsupported Stream Deck manifest');const code=m.CodePathWin||m.CodePath;if(!safePath(code)||!files[code])throw Error('Missing plugin entry point');if(m.PropertyInspectorPath&&(!safePath(m.PropertyInspectorPath)||!files[m.PropertyInspectorPath]))throw Error('Missing plugin settings');}
+ return files;
+}
+function publish({entry,bytes,root}){if(!idOK(entry.id,entry.kind))throw Error('Invalid add-on ID');const files=decode(entry,bytes);fs.mkdirSync(root,{recursive:true});if(fs.lstatSync(root).isSymbolicLink())throw Error('Linked install root');const destination=path.join(root,entry.id+(entry.kind==='streamdeck'?'.sdPlugin':''));if(fs.existsSync(destination))throw Error('Already installed. Uninstall first; settings will be kept.');const stage=fs.mkdtempSync(path.join(root,'.catalog-'));try{for(const [n,b]of Object.entries(files)){const p=path.join(stage,n);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,b);}fs.renameSync(stage,destination);return destination;}finally{fs.rmSync(stage,{recursive:true,force:true});}}
+module.exports={BASE,hash,safePath,idOK,validateIndex,decode,publish};

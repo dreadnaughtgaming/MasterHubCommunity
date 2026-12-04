@@ -13,3 +13,9 @@ Inspected vendor behavior:
 - replyM005SIoStatus supplies a result code and five values at data offsets 2–6. Only valid live reports authorize automatic audio synchronization in this fix.
 
 Not verified: actual Windows volume changes, the Vue settings override in the live application, physical slider startup freshness, or the panel appearance on hardware. Old PID-only assignments require reselecting once; no attempt is made to guess application identity from a potentially reused PID.
+
+## Beta 0.4.0-test.4 — add-on manager
+
+109/109 automated tests passed on Linux with the vendor WebSocket library available. Coverage includes catalog checksums/manifests, traversal and Windows-path rejection, failed-install cleanup, folder-derived UUID/import, real Analog Clock registration, manager install/disable/uninstall/settings retention, listener cleanup, and stable update notifications. Vendor archive patch build succeeded (4,927 entries unchanged).
+
+Actual Windows device rendering, drag-and-drop and third-party property inspector behavior require hardware testing. Analog Clock remains untested in the catalog for that reason.

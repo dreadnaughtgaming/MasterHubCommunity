@@ -1,3 +1,14 @@
+# 0.4.0-test.4 — add-on manager and GitHub catalog
+
+- One Add-ons window with Installed and Browse views, search, versions and status.
+- Enable/disable native and Stream Deck add-ons; open action/settings editors, restart Stream Deck plugins and uninstall disabled plugins while retaining settings and button instances.
+- Install catalog packages from the fixed GitHub source. Downloads verify size, SHA-256, identity, manifest and safe file paths before atomic installation. New installs stay disabled until enabled by the user.
+- First packages: native example, Stream Deck counter and MIT-licensed Elgato Analog Clock (upstream source version 2.0.0). Clock hardware compatibility is unverified. TeamSpeak is an official-source link only, with an archived-project notice.
+- Support Stream Deck plugins whose ID comes from the .sdPlugin folder name rather than a manifest UUID.
+- Include Main's desktop and in-app update-ready notifications.
+
+Beta only; Main remains 0.3.3. Existing bootstrap-2 clients can update normally. Plugin updates are manual for now. Native add-ons must cooperate with disposal to stop their own timers/resources. Automated tests run on Linux; Windows hardware and visual behavior still need user testing.
+
 # 0.4.0-test.3 — persistent slider audio targets
 
 - Slider application choices now save executable names instead of relying on process IDs. Multiple instances of the same executable share the target.
@@ -8,4 +19,4 @@
 - A valid live hardware report synchronizes all five assigned sliders. Driver startup queries are displayed as unverified; they do not automatically change volume because the vendor IPC discards error codes and may return zero-filled or cached data.
 - If a slider moved while the PC was off is not reported at startup, move any slider slightly to obtain a live five-position report.
 
-This is a Beta-only change. Existing bootstrap-2 clients can update normally; no installer upgrade is required. Main stays at 0.3.2. Tests run on Linux with simulated driver reports; actual Windows hardware behavior needs verification.
+This is a Beta-only change. Existing bootstrap-2 clients can update normally; no installer upgrade is required. Main was 0.3.2 at that release. Tests run on Linux with simulated driver reports; actual Windows hardware behavior needs verification.

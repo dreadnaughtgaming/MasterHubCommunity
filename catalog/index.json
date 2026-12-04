@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "id": "example",
+      "kind": "native",
+      "version": "1.0.0",
+      "name": "Community example actions",
+      "description": "Simple native actions for trying the add-on manager.",
+      "compatibility": "tested",
+      "source": "https://github.com/dreadnaughtgaming/MasterHubCommunity",
+      "notes": "Automated native API tests; hardware appearance unverified.",
+      "package": "packages/example-1.0.0.json",
+      "sha256": "9cd5f71f946a1a1f32f6e392e11ab9c0237b4c0e93d7b40c8d6c42587cfb5558",
+      "bytes": 2175
+    },
+    {
+      "id": "com.community.counter",
+      "kind": "streamdeck",
+      "version": "1.0.0.0",
+      "name": "Community Counter",
+      "description": "Test button presses, titles and persistent settings through the Stream Deck host.",
+      "compatibility": "tested",
+      "source": "https://github.com/dreadnaughtgaming/MasterHubCommunity",
+      "notes": "Automated protocol tests; hardware appearance unverified.",
+      "package": "packages/com.community.counter-1.0.0.0.json",
+      "sha256": "31d905cd4f56257cb8a361aa31fecabce52f8ba3beb1319a5728ed5ab965d66e",
+      "bytes": 5362
+    },
+    {
+      "id": "com.elgato.analogclock",
+      "kind": "streamdeck",
+      "version": "2.0.0",
+      "name": "Analog Clock \u2014 Elgato",
+      "description": "An analog/digital clock rendered on a keypad button. MIT-licensed upstream source.",
+      "compatibility": "untested",
+      "source": "https://github.com/elgatosf/streamdeck-analogclock",
+      "notes": "Source reviewed: HTML entry point, canvas images, keypad events and a settings inspector. MasterHUB hardware verification pending.",
+      "package": "packages/analogclock-2.0.0.json",
+      "sha256": "7bcfe7f8db985db78823e012d96ad9e5e5e4a8d37e757d6ec4da1a3f733afae3",
+      "bytes": 273849
+    },
+    {
+      "id": "community.candidate.teamspeak3",
+      "kind": "streamdeck",
+      "version": "external",
+      "name": "TeamSpeak 3 integration \u2014 official source",
+      "description": "Compatibility research candidate from streamdeck-plugins.com. Download from the original author and import locally.",
+      "compatibility": "untested",
+      "source": "https://github.com/ZerGo0/streamdeck-teamspeak3integration/releases",
+      "notes": "The upstream project is archived. Not redistributed or verified for MasterHUB; this is a source link, not an installer."
+    }
+  ]
+}

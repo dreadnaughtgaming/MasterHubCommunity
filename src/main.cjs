@@ -3,6 +3,8 @@ const fs=require('fs'),path=require('path');
 const {atomicWriteSync}=require('./storage.cjs');
 exports.install=(electron)=>{
   const {app,ipcMain,safeStorage}=electron;
+  require("./update-notifications.cjs").installMain(electron);
+  if(ipcMain.handle)require("./catalog/main.cjs").install(electron);
   if(electron.BrowserWindow)require('./video/main.cjs').install(electron);
   if(electron.BrowserWindow)require('./streamdeck/main.cjs').install(electron);
   const root=path.join(app.getPath('appData'),'MasterHub','community');
@@ -27,3 +29,4 @@ exports.install=(electron)=>{
     }catch{event.returnValue={ok:false,error:'Could not save encrypted accounts.'};}
   });
 };
+
