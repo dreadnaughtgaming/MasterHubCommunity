@@ -1,3 +1,12 @@
+# 0.3.6 — one MasterHUB tray icon
+
+- Merge Community update controls into the original MasterHUB tray menu.
+- Preserve the original Open and Exit actions; keep Main/Beta selection, update checks and status under Community updates.
+- Remove the duplicate updater icon only after the combined menu is installed successfully.
+- Refresh update status when the tray menu opens and keep a fallback icon if the vendor tray is unavailable.
+
+Existing installations update normally, then fully exit and reopen MasterHUB. No bootstrap reinstall required. Automated tests cover startup order, menu actions, refresh, fallback and shutdown; actual Windows menu appearance remains to be confirmed.
+
 # 0.3.5 — direct Windows slider audio
 
 - Replace per-movement NirCmd launches with one hidden persistent Core Audio worker.

@@ -1,6 +1,6 @@
 # MasterHUB Community
 
-Version **0.3.5** (Main), for Cooler Master MasterHUB **1.0.0.113** on Windows.
+Version **0.3.6** (Main), for Cooler Master MasterHUB **1.0.0.113** on Windows.
 
 Community repairs, custom add-ons and a partial Stream Deck plugin host. This project contains community source and a patch builder, not Cooler Master's application archive, drivers. The catalog includes separately licensed open-source plugins. It is not affiliated with Cooler Master or Elgato.
 
@@ -65,3 +65,7 @@ Main reads `main/catalog`; Beta reads `test/catalog`. Catalog changes appear aft
 Sliders use one persistent background worker calling Windows Core Audio, instead of starting NirCmd for every movement. Assignments retain executable names and resolve the current sessions across active playback devices. The app list refreshes every five seconds; closed apps remain assigned until their audio session returns. Multiple instances/devices with the same executable share the slider. System volume controls the default playback device. Mute is preserved. Windows PowerShell 5.1 and .NET Framework are used; no separate Node.js install is required for this controller.
 
 Open Community → Slider audio for the selected target, Windows volume, last hardware position and errors. A running application only becomes available when it creates an audio session. Exclusive-mode audio is not controlled by session volume. Startup driver readings remain unverified and do not change volume until a live slider report.
+
+## One notification-area icon
+
+Right-click the original MasterHUB tray icon for Open, Exit and a **Community updates** submenu containing Main/Beta selection, update checks and version status. The separate community updater icon is removed after both menus are available. If the original tray is unavailable, the updater icon remains as a fallback. Existing bootstrap-2 clients receive this through the normal update; no installer upgrade is needed.
