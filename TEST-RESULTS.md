@@ -19,3 +19,9 @@ Not verified: actual Windows volume changes, the Vue settings override in the li
 109/109 automated tests passed on Linux with the vendor WebSocket library available. Coverage includes catalog checksums/manifests, traversal and Windows-path rejection, failed-install cleanup, folder-derived UUID/import, real Analog Clock registration, manager install/disable/uninstall/settings retention, listener cleanup, and stable update notifications. Vendor archive patch build succeeded (4,927 entries unchanged).
 
 Actual Windows device rendering, drag-and-drop and third-party property inspector behavior require hardware testing. Analog Clock remains untested in the catalog for that reason.
+
+## Persistent Windows audio worker
+
+117/117 automated tests passed with vendor WebSocket support available. Added worker reuse, fragmented replies, errors/timeouts, restart backoff, rapid slider coalescing, unmatched-session retries and same-PID session replacement coverage.
+
+On the connected Windows laptop, the real C# Core Audio implementation enumerated sessions across active playback devices. The actual Node client and persistent PowerShell worker changed both Chrome endpoint sessions through three settings, verified every readback, and retained the same worker PID throughout. Original volume was restored in finally. This verifies the worker and Windows volume changes; physical slider interaction and cursor behavior after the app update still require user confirmation.

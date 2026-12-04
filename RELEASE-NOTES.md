@@ -1,3 +1,13 @@
+# 0.4.0-test.5 — direct Windows slider audio
+
+- Replace per-movement NirCmd launches with one hidden persistent Core Audio worker.
+- Resolve saved executable names to current audio sessions across all active playback devices; handle multiple processes and restarted sessions.
+- Reuse the worker for application discovery instead of repeatedly launching the vendor helper.
+- Coalesce rapid movements and only mark commands successful when Windows reports matching sessions. Show worker errors in Slider audio.
+- Preserve mute, existing targets and conservative startup-position handling.
+
+Verified on the connected Windows laptop: Chrome sessions on two endpoints changed together, each change read back successfully, and original volumes restored. Repeated changes used the same worker PID. Physical slider movement and cursor feedback still require user confirmation after updating. Existing clients can update normally; fully exit and reopen MasterHUB to activate.
+
 # 0.4.0-test.4 — add-on manager and GitHub catalog
 
 - One Add-ons window with Installed and Browse views, search, versions and status.

@@ -1,6 +1,6 @@
 # MasterHUB Community
 
-Version **0.4.0-test.4** (Beta), for Cooler Master MasterHUB **1.0.0.113** on Windows.
+Version **0.4.0-test.5** (Beta), for Cooler Master MasterHUB **1.0.0.113** on Windows.
 
 Community repairs, custom add-ons and a partial Stream Deck plugin host. This project contains community source and a patch builder, not Cooler Master's application archive, drivers. The catalog includes separately licensed open-source plugins. It is not affiliated with Cooler Master or Elgato.
 
@@ -59,3 +59,9 @@ The panel distinguishes current Windows volume, last live hardware position and 
 Open **Community → Add-ons**. Installed shows native and Stream Deck plugins, versions and status. Browse downloads packages from this repository’s `test/catalog` folder. Install a package, enable it in Installed, then use Actions to create and drag an action onto a button. Disable before uninstalling; settings and button instances are kept for reinstall. Native settings have an advanced JSON editor.
 
 The first catalog includes our native example, Stream Deck counter and Elgato Analog Clock. Analog Clock is an unverified hardware compatibility candidate, not a promise of full Stream Deck compatibility. Plugin updates are manual in this first version. See [catalog documentation](catalog/README.md).
+
+## Windows slider audio controller
+
+Sliders use one persistent background worker calling Windows Core Audio, instead of starting NirCmd for every movement. Assignments retain executable names and resolve the current sessions across active playback devices. The app list refreshes every five seconds; closed apps remain assigned until their audio session returns. Multiple instances/devices with the same executable share the slider. System volume controls the default playback device. Mute is preserved. Windows PowerShell 5.1 and .NET Framework are used; no separate Node.js install is required for this controller.
+
+Open Community → Slider audio for the selected target, Windows volume, last hardware position and errors. A running application only becomes available when it creates an audio session. Exclusive-mode audio is not controlled by session volume. Startup driver readings remain unverified and do not change volume until a live slider report.
