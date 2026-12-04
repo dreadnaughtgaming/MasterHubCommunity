@@ -24,3 +24,17 @@ Packages are obtained via HTTPS from this repository and checked against the ind
 Installation stays disabled. Enable from Installed; Actions opens the editor to create/assign buttons. Disable stops managed Stream Deck processes/windows. Native disable calls the add-on disposal hook and removes registered actions/listeners; arbitrary native resources require a correct disposal hook.
 
 Uninstall moves files into a local uninstalled folder, retaining settings and button instances. Reinstall uses that saved state. Backups are retained for manual recovery and may accumulate; remove them manually when no longer needed. No automatic plugin updates or in-place upgrades in this version. App Main/Beta updates remain separate from this catalog.
+
+## Expanded Beta catalog — 4 December 2026
+
+Five more official Elgato samples are installable: classic Counter 1.4.1, Hello World 0.1.0.0, Lights Out 0.1.0.0, Product Viewer 0.1.0.0 and Cat Keys 0.1.0.0. All retain their upstream MIT license. All are marked **partial**, with verification limits shown in Browse. See [the detailed compatibility report](../PLUGIN-COMPATIBILITY.md).
+
+On Beta 0.4.0-test.4, open Community → Add-ons → Browse → Refresh catalog. If the previous result is still cached, wait one minute and refresh again. Install, then enable in Installed and open Actions to create a button action. New installations stay disabled until enabled.
+
+Classic Counter needs no separate runtime: press to count, hold to reset. For the other four plugins, the host requires Node.js **20**. In the Stream Deck action window, use Locate Node.js (optional) to select that version's node.exe if it is not detected. A different major version does not satisfy this launcher requirement.
+
+For Lights Out, create separate Play Piece instances and drag them onto adjacent buttons to build a grid; add a Reset action if wanted. Supplied Stream Deck profiles are included unchanged but are not automatically imported. Reset and full gameplay are not yet verified. For Hello World, Cat Keys and Product Viewer, open the assigned instance's settings panel where available. Cat Keys needs an internet connection; its external image service was not tested live.
+
+Only catalog data changed: no new client release and no change to Main. CPU Monitor, Memory Game and encoder layouts are not included as installable packages.
+
+`provenance.json` records upstream revisions and file hashes. Modern samples are repackaged from the original verified ZIP archives (not working folders that may contain test logs), plus the upstream license. Classic Counter is bundled from its verified source folder and license.

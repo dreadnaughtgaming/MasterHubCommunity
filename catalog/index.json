@@ -49,6 +49,71 @@
       "compatibility": "untested",
       "source": "https://github.com/ZerGo0/streamdeck-teamspeak3integration/releases",
       "notes": "The upstream project is archived. Not redistributed or verified for MasterHUB; this is a source link, not an installer."
+    },
+    {
+      "id": "com.elgato.counter",
+      "kind": "streamdeck",
+      "version": "1.4.1",
+      "name": "Counter \u2014 Elgato (classic)",
+      "description": "Count button presses; hold to reset. No separate Node.js runtime required.",
+      "compatibility": "partial",
+      "source": "https://github.com/elgatosf/streamdeck-counter",
+      "notes": "Original HTML version 1.4.1, not the newer Node-based Counter. Counting, persistence and reset tested in a simulated browser transport. Windows hardware verification pending.",
+      "package": "packages/com.elgato.counter-1.4.1.json",
+      "sha256": "1a50a5a47731993e577690c42c1c1d59624ff02259c2a365666c408db636e24a",
+      "bytes": 55666
+    },
+    {
+      "id": "com.elgato.hello-world",
+      "kind": "streamdeck",
+      "version": "0.1.0.0",
+      "name": "Hello World \u2014 Elgato",
+      "description": "A button with translated text and selectable language.",
+      "compatibility": "partial",
+      "source": "https://github.com/elgatosf/streamdeck-plugin-samples/tree/main/hello-world",
+      "notes": "Requires Node.js 20. Text, German translation and saved settings tested with Node 24 on Linux. Windows Node 20 launch, settings panel and hardware verification pending.",
+      "package": "packages/com.elgato.hello-world-0.1.0.0.json",
+      "sha256": "2fea5418d458bcc6769382c80243d79a6ff11305b02390eb54d76cd3468e3120",
+      "bytes": 342868
+    },
+    {
+      "id": "com.elgato.lightsout",
+      "kind": "streamdeck",
+      "version": "0.1.0.0",
+      "name": "Lights Out \u2014 Elgato",
+      "description": "A button-grid puzzle: a press toggles that light and its neighbours.",
+      "compatibility": "partial",
+      "source": "https://github.com/elgatosf/streamdeck-plugin-samples/tree/main/lights-out",
+      "notes": "Requires Node.js 20. Manually create and assign Play Piece actions to a grid; Stream Deck profiles are not imported. Centre press and adjacent state changes tested with Node 24 on Linux. Full game, Windows and hardware verification pending.",
+      "package": "packages/com.elgato.lightsout-0.1.0.0.json",
+      "sha256": "a94cd08cee0131a3ee06a424b79442f79d99ec20fa4f94a2c8724457296e4ddb",
+      "bytes": 168451
+    },
+    {
+      "id": "com.elgato.product-viewer",
+      "kind": "streamdeck",
+      "version": "0.1.0.0",
+      "name": "Product Viewer \u2014 Elgato",
+      "description": "Demonstrates a settings dropdown and opening the selected product website.",
+      "compatibility": "partial",
+      "source": "https://github.com/elgatosf/streamdeck-plugin-samples/tree/main/data-sources",
+      "notes": "Requires Node.js 20. Settings-message routing and open-URL callback tested with Node 24 on Linux and a simulated inspector. Actual settings UI, browser launch and Windows hardware verification pending.",
+      "package": "packages/com.elgato.product-viewer-0.1.0.0.json",
+      "sha256": "31cb8e641dc9261befd2836151a28d25ea553455407da17c3dfd05698433296a",
+      "bytes": 660522
+    },
+    {
+      "id": "com.elgato.cat-keys",
+      "kind": "streamdeck",
+      "version": "0.1.0.0",
+      "name": "Cat Keys \u2014 Elgato",
+      "description": "Show a random cat picture; press to request a new picture. Internet required.",
+      "compatibility": "partial",
+      "source": "https://github.com/elgatosf/streamdeck-plugin-samples/tree/main/cat-keys",
+      "notes": "Requires Node.js 20. Image events and press-to-refresh tested with Node 24 on Linux using a simulated HTTP image response. Live image service, timed refresh, Windows and hardware verification pending.",
+      "package": "packages/com.elgato.cat-keys-0.1.0.0.json",
+      "sha256": "6078d1d5bac0be9baf539b04da6b0bdd37fb3ae60d7ca1d2b69cdb098237c2ae",
+      "bytes": 397010
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 Host: Beta 0.4.0-test.4 (`798b8407dd605bc36e998675bd62b9884a494d4b`).
 
-These are software-host checks, not certification on a physical MasterHUB. No application changes were needed for the five tested paths. The packages have not been added to the catalog by this audit.
+These are software-host checks, not certification on a physical MasterHUB. No application changes were needed for the five tested paths. The five exercised plugins are now offered in the Beta catalog with partial-compatibility labels. Windows and hardware checks remain pending.
 
 | Plugin | Version tested | Result | What was exercised / remaining limitation |
 | --- | --- | --- | --- |
