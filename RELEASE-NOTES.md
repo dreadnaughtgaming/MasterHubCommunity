@@ -1,16 +1,12 @@
-# 0.3.2 — Main/Beta switching and cleaner controls
+# 0.3.3 — persistent slider audio and update notifications
 
-- Both Main and Beta now include **Community → Updates** with a Main/Beta selector.
-- Automatic update check 35 seconds after startup, then every six hours while running. Changing channel checks immediately; Check now is also available.
-- One bottom-left Community menu groups Add-ons, Stream Deck and Updates.
-- Clear installed version, channel, last-check time and pending restart status.
-- Consistent panel styling, resizable/draggable windows and a collapsible activity log.
-- Existing signed downloads, profile preservation and maximum two installed versions retained.
+- Promotes the slider audio fix from Beta 0.4.0-test.3 to Main.
+- Application targets are saved by executable name and retained while the app is closed, including across PID changes and reboot. Select existing targets once again after updating; legacy PID-only settings cannot be safely identified.
+- Community → Slider audio shows Windows volume separately from physical slider reports. Valid live reports synchronize all five sliders. Driver startup queries remain unverified and never automatically change audio; move a slider slightly if no live report arrives after boot.
+- Future downloaded updates show a Windows notification and an in-app banner, once per version per application session. The banner can be dismissed. View update opens Community Updates; clicking the Windows notification brings MasterHUB forward and opens Updates.
+- Notifications tell users to fully exit and reopen MasterHUB. There is no forced restart. Windows notification settings may suppress the desktop notification; the in-app banner remains available.
+- Checks remain 35 seconds after startup and every six hours. Notification status is read locally every 15 seconds, with no additional GitHub requests.
 
-## Installation
+Existing Main 0.3.2 and bootstrap-2 Beta users can update normally. Beta users can select Main to receive this release. Main 0.3.1 or older still require a one-time installer upgrade. Video remains Beta-only.
 
-**Main 0.3.1 and older require a one-time installer upgrade** because their bootstrap cannot switch channels. Download the source-installer ZIP, extract it, fully exit MasterHUB and MHDaemon, then run Apply.cmd as administrator using your normal Windows account. Python 3.10+ is required.
-
-Existing 0.4.0-test.1 users can receive this Beta update automatically or switch to Main using their existing channel selector. After installation, open **Community → Updates**. Select Main or Beta; completely exit and reopen MasterHUB after the download. The updater never restarts the app during use.
-
-Beta remains the existing `test` GitHub branch and `-test.N` prerelease series; Main uses stable releases. Video remains Beta-only. No Windows hardware or visual verification was performed for this release; automated tests and installer reconstruction passed.
+89 automated tests passed locally. Windows appearance and physical slider behavior still need hardware verification. Notification support starts after installing this version; older clients cannot announce this update with the new notification feature.

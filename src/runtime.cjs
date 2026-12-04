@@ -56,6 +56,7 @@ function install({store,app,ipc,base,getTwitch,getDiscord,ensureTwitch}){
     clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveProfile().catch(()=>{}),2000);
   });
   state.saveProfile=saveProfile;
+  state.sliderAudio=require("./slider-audio.cjs").install(state);
   async function saveProfile(){
     if(store.getters.flagFirstLoad||store.getters.flagImportingConfig||!store.getters.currentBase64SerialNumber||!store.getters.currentProfile){log('Profile is not ready to save yet.');return false;}
     try{await store.dispatch('syncConfig');log('Profile saved.');return true;}catch{log('Profile save failed. Check folder permissions or free disk space; previous file is preserved.');return false;}
@@ -66,6 +67,7 @@ function install({store,app,ipc,base,getTwitch,getDiscord,ensureTwitch}){
   require('./streamdeck/renderer.cjs').attach(state);
   setTimeout(async()=>{
     buildPanel();
+    state.disposeUpdateNotifications=require("./update-notifications.cjs").installRenderer(state);
     requestAnimationFrame(()=>ipc.send('mhc-renderer-ready'));
     const sns=store.state.sns;
     const account=sns.twitchAccounts.find(x=>x.username===sns.selectedTwitchUsername)||sns.twitchAccounts[0];
@@ -151,3 +153,4 @@ function renderPanel(){
 }
 module.exports={dragOverAction:bindings.dragOver,dropAction:(event,target)=>state?bindings.drop(event,target,state):false,install,obsCheck,isAddonURL,runURL,readLocal,updateTwitchTokens(username,tokens){const account=state?.store.state.sns.twitchAccounts.find(a=>a.username===username);if(account&&tokens.access_token){account.access_token=tokens.access_token;if(tokens.refresh_token)account.refresh_token=tokens.refresh_token;state.persist();}},...connections};
 Object.assign(module.exports,require('./profiles.cjs'));
+

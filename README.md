@@ -1,6 +1,6 @@
 # MasterHUB Community
 
-Version **0.3.2** (Main), for Cooler Master MasterHUB **1.0.0.113** on Windows.
+Version **0.3.3** (Main), for Cooler Master MasterHUB **1.0.0.113** on Windows.
 
 Community repairs, custom add-ons and a partial Stream Deck plugin host. This project contains community source and a patch builder, not Cooler Master's application archive, drivers or third-party plugins. It is not affiliated with Cooler Master or Elgato.
 
@@ -45,3 +45,10 @@ See [UPDATING.md](UPDATING.md) for publishing and [TEST-RESULTS.md](TEST-RESULTS
 ## License
 
 Community source is MIT. Bundled Tiebe/elgato-decrypter retains its MIT notice in src/streamdeck/decrypter/LICENSE. Vendor software and imported plugins retain their own terms. Do not redistribute the vendor app.asar without permission.
+
+
+## Slider audio and update notifications (0.3.3)
+
+Community → Slider audio provides persistent executable-name targets and separate Windows volume / hardware-position readings. Reselect applications once after updating from old PID-only assignments. Closed apps remain assigned and reconnect when their audio sessions appear. Startup driver reads are unverified; valid live reports apply the positions of all five audio sliders. If startup sends no live report, move any slider slightly.
+
+Future downloaded updates show a Windows notification and a dismissible in-app banner, once per version per application session. Click View update for details. Windows may suppress desktop notifications; the in-app banner remains available. Activation happens only on full restart. Existing six-hour checks continue; local notification-status polling does not contact GitHub.
