@@ -3,6 +3,7 @@ const fs=require('fs'),path=require('path');
 const {atomicWriteSync}=require('./storage.cjs');
 exports.install=(electron)=>{
   const {app,ipcMain,safeStorage}=electron;
+  require('./tray-integration.cjs').install(electron);
   require("./update-notifications.cjs").installMain(electron);
   if(ipcMain.handle)require("./catalog/main.cjs").install(electron);
   if(electron.BrowserWindow)require('./video/main.cjs').install(electron);
