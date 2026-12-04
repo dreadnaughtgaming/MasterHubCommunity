@@ -1,0 +1,48 @@
+{
+  "runtime": "v24.22.3",
+  "platform": "linux",
+  "results": [
+    {
+      "sample": "hello-world",
+      "version": "0.1.0.0",
+      "result": "PASS",
+      "commands": [
+        "registerPlugin",
+        "setSettings",
+        "setTitle"
+      ],
+      "unsupported": []
+    },
+    {
+      "sample": "lights-out",
+      "version": "0.1.0.0",
+      "result": "PASS",
+      "commands": [
+        "registerPlugin",
+        "setState"
+      ],
+      "unsupported": []
+    },
+    {
+      "sample": "cat-keys",
+      "version": "0.1.0.0",
+      "result": "PASS",
+      "commands": [
+        "registerPlugin",
+        "setImage"
+      ],
+      "unsupported": []
+    },
+    {
+      "sample": "data-sources",
+      "version": "0.1.0.0",
+      "result": "PASS",
+      "commands": [
+        "registerPlugin",
+        "sendToPropertyInspector",
+        "openUrl"
+      ],
+      "unsupported": []
+    }
+  ]
+}

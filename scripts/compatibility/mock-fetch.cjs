@@ -1,0 +1,2 @@
+// Exercise image routing without depending on cataas availability. Not a live-service test.
+globalThis.fetch=async url=>{if(url!=='https://cataas.com/cat?width=144&height=144')throw Error('Unexpected request');const b=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0u0AAAAASUVORK5CYII=','base64');return{arrayBuffer:async()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)};};
