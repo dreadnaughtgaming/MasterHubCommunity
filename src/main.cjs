@@ -4,6 +4,7 @@ const {atomicWriteSync}=require('./storage.cjs');
 exports.install=(electron)=>{
   const {app,ipcMain,safeStorage}=electron;
   require("./update-notifications.cjs").installMain(electron);
+  if(ipcMain.handle)require("./catalog/main.cjs").install(electron);
   if(electron.BrowserWindow)require('./streamdeck/main.cjs').install(electron);
   const root=path.join(app.getPath('appData'),'MasterHub','community');
   const vault=path.join(root,'accounts.enc');

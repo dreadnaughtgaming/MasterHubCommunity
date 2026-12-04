@@ -1,8 +1,8 @@
 # MasterHUB Community
 
-Version **0.3.3** (Main), for Cooler Master MasterHUB **1.0.0.113** on Windows.
+Version **0.3.4** (Main), for Cooler Master MasterHUB **1.0.0.113** on Windows.
 
-Community repairs, custom add-ons and a partial Stream Deck plugin host. This project contains community source and a patch builder, not Cooler Master's application archive, drivers or third-party plugins. It is not affiliated with Cooler Master or Elgato.
+Community repairs, custom add-ons and a partial Stream Deck plugin host. This project contains community source and a patch builder, not Cooler Master's application archive, drivers. The catalog includes separately licensed open-source plugins. It is not affiliated with Cooler Master or Elgato.
 
 ## Install
 
@@ -18,8 +18,7 @@ The installer accepts the supported vendor archive and recognized community inst
 
 ## Community menu
 
-- **Add-ons**: manage custom actions, save profiles and view the collapsible activity log.
-- **Stream Deck**: import and configure supported plugins.
+- **Add-ons**: Installed and Browse views for native and Stream Deck plugins; enable, disable, settings, actions and uninstall.
 - **Updates**: installed version, Main/Beta selector, last check and Check now.
 
 Panels can still be moved and resized independently so you can drag actions onto empty keys.
@@ -52,3 +51,11 @@ Community source is MIT. Bundled Tiebe/elgato-decrypter retains its MIT notice i
 Community → Slider audio provides persistent executable-name targets and separate Windows volume / hardware-position readings. Reselect applications once after updating from old PID-only assignments. Closed apps remain assigned and reconnect when their audio sessions appear. Startup driver reads are unverified; valid live reports apply the positions of all five audio sliders. If startup sends no live report, move any slider slightly.
 
 Future downloaded updates show a Windows notification and a dismissible in-app banner, once per version per application session. Click View update for details. Windows may suppress desktop notifications; the in-app banner remains available. Activation happens only on full restart. Existing six-hour checks continue; local notification-status polling does not contact GitHub.
+
+## Add-on browser
+
+Open **Community → Add-ons → Browse** to install packages from our fixed GitHub catalog. Installations stay disabled until enabled under Installed. Open Actions to create an action and drag it onto a button. Disable before uninstalling; settings and button assignments are retained for reinstall.
+
+The catalog includes Community examples, Analog Clock, classic Elgato Counter, Hello World, Lights Out, Product Viewer and Cat Keys. Compatibility labels describe the tests completed; promoting the manager to Main does not certify third-party plugins on hardware. Classic Counter needs no extra runtime; the four modern samples require Node.js 20. See [catalog setup](catalog/README.md) and [compatibility results](PLUGIN-COMPATIBILITY.md).
+
+Main reads `main/catalog`; Beta reads `test/catalog`. Catalog changes appear after refresh (up to one minute cached) without an application update. Experimental video remains Beta-only.

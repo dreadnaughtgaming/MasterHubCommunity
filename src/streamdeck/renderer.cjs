@@ -72,6 +72,8 @@ function attach(state){
   }
   updatePreviews();el('h3','Plugin messages');const logs=el('pre',snapshot.logs.join('\n'));logs.dataset.pluginLog='1';logs.style.whiteSpace='pre-wrap';
  };
- setTimeout(()=>{require('../community-ui.cjs').register('Stream Deck',render);command({type:'list'}).then(refreshSlots);},1200);
+ state.openStreamDeck=render;
+ setTimeout(()=>{command({type:'list'}).then(refreshSlots);},1200);
 }
 module.exports={attach,contextFromURL,slotsFromGetters};
+

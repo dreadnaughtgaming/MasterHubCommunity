@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "date": "2026-12-04",
+  "packages": {
+    "packages/com.elgato.counter-1.4.1.json": {
+      "repository": "elgatosf/streamdeck-counter",
+      "revision": "0f6cc540bf72f21e2133a30f2d2a9175f4832e92",
+      "files": [
+        {
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "661749150b6670506f6d7ba97aec7b78c30a95be",
+          "size": 1076,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/661749150b6670506f6d7ba97aec7b78c30a95be"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/actionDefaultImage.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b558c11793674e7ddecc12eea69309882f8d23af",
+          "size": 4383,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/b558c11793674e7ddecc12eea69309882f8d23af"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/actionDefaultImage@2x.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "29705bfd51fc91f6cad43429f6bb12c40d11753f",
+          "size": 10851,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/29705bfd51fc91f6cad43429f6bb12c40d11753f"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/actionIcon.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "baf95bb260400e8a720c854de60a4758b8a8846f",
+          "size": 960,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/baf95bb260400e8a720c854de60a4758b8a8846f"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/actionIcon@2x.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cff90055793a04629ddaf6ce02f6681cb2f9bcd3",
+          "size": 2071,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/cff90055793a04629ddaf6ce02f6681cb2f9bcd3"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/code.html",
+          "mode": "100755",
+          "type": "blob",
+          "sha": "7deb21b037768e1433c8a41c1f9760a5a8ad4bdc",
+          "size": 3982,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/7deb21b037768e1433c8a41c1f9760a5a8ad4bdc"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/de.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "91cf3190c3d8ba8b6b0f52620782b3a6e780d8f5",
+          "size": 233,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/91cf3190c3d8ba8b6b0f52620782b3a6e780d8f5"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/en.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d51bed8f3d53bdd09022e4c94f51666b2405af0e",
+          "size": 238,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/d51bed8f3d53bdd09022e4c94f51666b2405af0e"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/es.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6f2948146b0a211dd5fdf8058fadcd04380bc58a",
+          "size": 249,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/6f2948146b0a211dd5fdf8058fadcd04380bc58a"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/fr.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c5cfa8a76822f5774493cbe6a379f52ee0e55482",
+          "size": 279,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/c5cfa8a76822f5774493cbe6a379f52ee0e55482"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/ja.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "053efe2893e1c072a746aeec464611d444ed16f3",
+          "size": 240,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/053efe2893e1c072a746aeec464611d444ed16f3"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/ko.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0a530f178895eb8472c542be45636c3b09e263bf",
+          "size": 245,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/0a530f178895eb8472c542be45636c3b09e263bf"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/manifest.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a1576c058e4ef020cad1a641f9905811dbf51c32",
+          "size": 935,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/a1576c058e4ef020cad1a641f9905811dbf51c32"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/pluginIcon.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b558c11793674e7ddecc12eea69309882f8d23af",
+          "size": 4383,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/b558c11793674e7ddecc12eea69309882f8d23af"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/pluginIcon@2x.png",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "29705bfd51fc91f6cad43429f6bb12c40d11753f",
+          "size": 10851,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/29705bfd51fc91f6cad43429f6bb12c40d11753f"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/pt.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "271fef667d78fade59b77323e5b4833076eebb62",
+          "size": 252,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/271fef667d78fade59b77323e5b4833076eebb62"
+        },
+        {
+          "path": "Sources/com.elgato.counter.sdPlugin/zh_CN.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a867a4912966005954716066ab17b516878832c1",
+          "size": 221,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-counter/git/blobs/a867a4912966005954716066ab17b516878832c1"
+        }
+      ]
+    },
+    "packages/com.elgato.hello-world-0.1.0.0.json": {
+      "repository": "elgatosf/streamdeck-plugin-samples",
+      "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9",
+      "files": [
+        {
+          "repo": "streamdeck-plugin-samples",
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e4d182f43762120a7cdfdb2b316d897720abfe2f",
+          "size": 1063,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-plugin-samples/git/blobs/e4d182f43762120a7cdfdb2b316d897720abfe2f",
+          "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
+        },
+        {
+          "repo": "streamdeck-plugin-samples",
+          "path": "hello-world/com.elgato.hello-world.streamDeckPlugin",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4834c87d9b8a602e12c5f8fa197e4cb90fcc1745",
+          "size": 209951,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-plugin-samples/git/blobs/4834c87d9b8a602e12c5f8fa197e4cb90fcc1745",
+          "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
+        }
+      ]
+    },
+    "packages/com.elgato.lightsout-0.1.0.0.json": {
+      "repository": "elgatosf/streamdeck-plugin-samples",
+      "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9",
+      "files": [
+        {
+          "repo": "streamdeck-plugin-samples",
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e4d182f43762120a7cdfdb2b316d897720abfe2f",
+          "size": 1063,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-plugin-samples/git/blobs/e4d182f43762120a7cdfdb2b316d897720abfe2f",
+          "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
+        },
+        {
+          "repo": "streamdeck-plugin-samples",
+          "path": "lights-out/com.elgato.lightsout.streamDeckPlugin",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2042c29c0a1134d1a4bd260edb9c519941fb68bd",
+          "size": 62001,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-plugin-samples/git/blobs/2042c29c0a1134d1a4bd260edb9c519941fb68bd",
+          "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
+        }
+      ]
+    },
+    "packages/com.elgato.product-viewer-0.1.0.0.json": {
+      "repository": "elgatosf/streamdeck-plugin-samples",
+      "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9",
+      "files": [
+        {
+          "repo": "streamdeck-plugin-samples",
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e4d182f43762120a7cdfdb2b316d897720abfe2f",
+          "size": 1063,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-plugin-samples/git/blobs/e4d182f43762120a7cdfdb2b316d897720abfe2f",
+          "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
+        },
+        {
+          "repo": "streamdeck-plugin-samples",
+          "path": "data-sources/com.elgato.product-viewer.streamDeckPlugin",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2ebc3399d25cb1dafe554e2e98b2b27c604fb217",
+          "size": 255910,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-plugin-samples/git/blobs/2ebc3399d25cb1dafe554e2e98b2b27c604fb217",
+          "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
+        }
+      ]
+    },
+    "packages/com.elgato.cat-keys-0.1.0.0.json": {
+      "repository": "elgatosf/streamdeck-plugin-samples",
+      "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9",
+      "files": [
+        {
+          "repo": "streamdeck-plugin-samples",
+          "path": "LICENSE",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e4d182f43762120a7cdfdb2b316d897720abfe2f",
+          "size": 1063,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-plugin-samples/git/blobs/e4d182f43762120a7cdfdb2b316d897720abfe2f",
+          "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
+        },
+        {
+          "repo": "streamdeck-plugin-samples",
+          "path": "cat-keys/com.elgato.cat-keys.streamDeckPlugin",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8b5ca509c3d871662b1a2939390a0f2dc061e57f",
+          "size": 229041,
+          "url": "https://api.github.com/repos/elgatosf/streamdeck-plugin-samples/git/blobs/8b5ca509c3d871662b1a2939390a0f2dc061e57f",
+          "revision": "8cc82bad8716c000bacc131285ffcf6805dafff9"
+        }
+      ]
+    }
+  }
+}

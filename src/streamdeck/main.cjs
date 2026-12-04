@@ -83,6 +83,7 @@ exports.install=electron=>{
   connectPage(window,file,[String(port),token,'registerPropertyInspector',JSON.stringify(host.info(item.plugin)),JSON.stringify(host.actionEvent(context,'willAppear'))]);
  }
  ipcMain.handle('dng-sd-command',async(event,command={})=>{
+  if(!event.sender.getURL().startsWith('app://'))return{ok:false,error:'Open Stream Deck tools in MasterHUB'};
   viewers.add(event.sender);
   try{
    scan();switch(command.type){
@@ -104,6 +105,12 @@ exports.install=electron=>{
     }
     case 'enable':if(!host.plugins.has(command.uuid))throw Error('Unknown plugin');if(!host.db.enabled.includes(command.uuid))host.db.enabled.push(command.uuid);host.save();await start(command.uuid);break;
     case 'disable':host.db.enabled=host.db.enabled.filter(x=>x!==command.uuid);host.save();stop(command.uuid);break;
+    case 'uninstall':{
+     const p=host.plugins.get(command.uuid);if(!p)throw Error('Unknown plugin');
+     if(host.db.enabled.includes(command.uuid)||running.has(command.uuid)||starting.has(command.uuid))throw Error('Disable the plugin before uninstalling');
+     const expected=path.join(pluginsDir,command.uuid+'.sdPlugin');if(path.resolve(p.folder)!==expected)throw Error('Unexpected plugin folder');
+     stop(command.uuid);const trash=path.join(root,'uninstalled');fs.mkdirSync(trash,{recursive:true});fs.renameSync(expected,path.join(trash,command.uuid+'-'+Date.now()));host.plugins.delete(command.uuid);host.changed();break;
+    }
     case 'restart':if(!host.db.enabled.includes(command.uuid))throw Error('Enable first');stop(command.uuid);await start(command.uuid);break;
     case 'create':return{ok:true,context:host.create(command.uuid,command.action),snapshot:host.snapshot()};
     case 'remove':host.remove(command.context);break;
@@ -123,3 +130,4 @@ exports.install=electron=>{
  app.on('before-quit',()=>{for(const uuid of [...running.keys()])stop(uuid);for(const window of windows)if(!window.isDestroyed())window.destroy();for(const client of server?.clients||[])client.terminate();server?.close();});
  return host;
 };
+

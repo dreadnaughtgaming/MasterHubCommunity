@@ -1,3 +1,16 @@
+# 0.3.4 — add-on manager and catalog on Main
+
+- Promote Beta's unified Add-ons manager: Installed/Browse views, search, versions and status.
+- Enable/disable native and Stream Deck plugins; open action/settings editors, restart Stream Deck plugins, and uninstall disabled plugins while keeping settings and button instances.
+- Download verified packages from the fixed Main GitHub catalog. Checks include size, SHA-256, identity, manifest and safe file paths; installs are atomic and initially disabled.
+- Include Community examples, Analog Clock and five additional official Elgato sample packages. Preserve upstream licenses and partial/untested compatibility labels. Classic Counter needs no extra runtime; Hello World, Lights Out, Product Viewer and Cat Keys require Node.js 20.
+- Support plugins whose UUID comes from their .sdPlugin folder name.
+- Preserve slider application persistence, update notifications and Main/Beta switching.
+
+Existing bootstrap-2 clients update normally. Choose Main in Community → Updates if currently on Beta, then fully exit and reopen MasterHUB after the update is ready. Main's catalog uses main/catalog, independent of Beta's test/catalog.
+
+Experimental video remains Beta-only. Plugin updates remain manual. Physical hardware and Windows compatibility for the new third-party candidates remain unverified; see PLUGIN-COMPATIBILITY.md. Native add-ons must clean up their own resources through their disposal hook.
+
 # 0.3.3 — persistent slider audio and update notifications
 
 - Promotes the slider audio fix from Beta 0.4.0-test.3 to Main.
